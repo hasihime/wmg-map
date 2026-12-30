@@ -228,8 +228,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--wg-land)}
 #prefs .intro{display:flex;gap:16px;align-items:center}
 #prefs .intro h3{font-size:15px}
 #prefs .intro p{margin:2px 0 0;line-height:19px;font-size:12.5px}
-#prefs .intro a{display:inline-flex;align-items:center;font-weight:650;font-size:12.5px;text-decoration:none;color:var(--wg-brand);min-height:44px;margin-bottom:-6px}
-#prefs .done{margin-top:16px;width:100%;height:50px;border-radius:14px;font-size:15px}
+#prefs .links{margin-top:12px}
+#prefs .links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--wg-touch);font:var(--wg-body);font-weight:650;text-decoration:none;color:var(--wg-brand)}
+#prefs .links a+a{border-top:1px solid var(--wg-line);min-height:calc(var(--wg-touch) + 1px)}
+#prefs .done{margin-top:12px;width:100%;height:50px;border-radius:14px;font-size:15px}
 
 /* 폰: 서랍을 끝까지 올리면 지도 위 조작부를 숨기고, 접으면 목록을 숨긴다 */
 @media (max-width:899px){
@@ -287,9 +289,12 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--wg-land)}
   </section>
   <section class="pref-section intro">
    <span class="wordmark" role="img" aria-label="Whisky Minor Gallery"></span>
-   <div><h3>WMG 맛집 지도</h3><p>위스키 마이너 갤러리 유저가 추천한 맛집을 모은 지도예요.</p>
-   <a id="sourceLink" target="_blank" rel="noopener">네이버 지도 원본 목록 ↗</a></div>
+   <div><h3>WMG 맛집 지도</h3><p>위스키 마이너 갤러리 유저가 추천한 맛집을 모은 지도예요.</p></div>
   </section>
+  <div class="links">
+   <a id="sourceLink" target="_blank" rel="noopener">네이버 지도 원본 목록<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+   <a id="galleryLink" target="_blank" rel="noopener">위스키 마이너 갤러리<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
   <button class="primary done" type="button" id="done">지도로 돌아가기</button>
  </div>
 </dialog>
@@ -329,6 +334,7 @@ const ICONS = {"한식": "<path d=\"M4 11h16l-1.8 7q-.4 1-2 1H7.8q-1.6 0-2-1ZM2 
 const GROUPS = ['한식','고기','해산물','면·분식','중식','일식','양식·세계','카페·디저트','술집'];
 const DAYS = '월화수목금토일';
 const ORIGIN = 'https://map.naver.com/p/favorite/myPlace/folder/923f1de6a98d44178ae5f8aec0b14f09';
+const GALLERY = 'https://gall.dcinside.com/mgallery/board/lists/?id=whiskey';
 const COLLECTED = '2026.12.27';      // 데이터를 새로 받으면 README와 공유 메모리의 수집일도 함께 고친다
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const ZOOM_ICON = 12, ZOOM_NAME = 15; // 이 확대 단계부터 종류 아이콘, 상호를 보여준다
@@ -671,6 +677,7 @@ function applyMode(next, save = false) {
 }
 $('stamp').textContent = COLLECTED + ' 수집';
 $('sourceLink').href = ORIGIN;
+$('galleryLink').href = GALLERY;
 osTheme.addEventListener('change', () => { if (mode === 'system') applyMode(mode); });
 prefs.addEventListener('change', e => { if (e.target.name === 'appearance') applyMode(e.target.value, true); });
 $('settings').onclick = () => { prefs.showModal(); prefs.scrollTop = 0; $('settings').setAttribute('aria-expanded', 'true'); };
